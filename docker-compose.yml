@@ -30,11 +30,24 @@ services:
       core-db:
         condition: service_healthy
 
+  transaction-service:
+    build: ./transaction-service
+    environment:
+      SERVER_PORT: "8081"
+      ACCOUNT_SERVICE_URL: http://account-service:8080
+    ports:
+      - "${TRANSACTION_HOST_PORT:-8081}:8081"
+    networks:
+      - banking-network
+    depends_on:
+      - account-service
+
 volumes:
   pg-data:
+    external: true
     name: pg-data
 
 networks:
   banking-network:
+    external: true
     name: banking-network
-    driver: bridge

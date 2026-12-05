@@ -1,4 +1,10 @@
+FROM eclipse-temurin:17-jdk AS build
+WORKDIR /workspace
+COPY . .
+RUN chmod +x gradlew && ./gradlew bootJar --no-daemon
+
 FROM eclipse-temurin:17-jre
 WORKDIR /app
-COPY build/libs/app.jar app.jar
+COPY --from=build /workspace/build/libs/app.jar app.jar
+EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]

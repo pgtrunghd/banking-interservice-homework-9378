@@ -1,43 +1,64 @@
-# Banking Account Service — Bài tập 3
+# Banking Inter-service Communication — Bài tập 4
 
-Triển khai mạng Docker nội bộ và lưu dữ liệu PostgreSQL qua các lần khởi động lại bằng Docker Compose.
+This repository adds a Spring Boot `transaction-service` that calls `account-service` over Docker's internal DNS. The transfer endpoint verifies that the source account exists before accepting the request.
 
-## Yêu cầu
+## Architecture
 
-- Docker Desktop
-- JDK 17 nếu cần build ứng dụng trực tiếp
+- `core-db`: PostgreSQL database on the internal `banking-network` network.
+- `account-service`: REST API on port 8080.
+- `transaction-service`: REST API on port 8081; calls `http://account-service:8080` using `RestTemplate`.
+- `pg-data`: named volume reused from Bài 3.
 
-## Chạy ứng dụng
+The Compose network and data volume are external so this assignment can share the same network and persistent database as the previous homework. When setting up from a clean machine, create them first:
 
 ```bash
+docker network create banking-network
+docker volume create pg-data
 docker compose up -d --build
 docker compose ps
 ```
 
-Compose tạo mạng bridge `banking-network` và kết nối cả `core-db` với `account-service` vào mạng này. Database chỉ lắng nghe trong mạng Docker, không ánh xạ cổng PostgreSQL ra máy host. API được ánh xạ tại `http://localhost:8080`.
+The account-service builds from the root project and transaction-service builds from `transaction-service/`; both Dockerfiles use Java 17 multi-stage builds.
 
-Volume có tên `pg-data` được gắn vào `/var/lib/postgresql/data` để giữ dữ liệu database sau khi xóa và tạo lại container.
+## Transfer request
 
-## Kiểm tra dữ liệu bền vững
+Send a request to:
 
-Tạo hoặc truy vấn tài khoản qua API, sau đó chạy:
+```http
+POST http://localhost:8081/api/transfers
+Content-Type: application/json
+```
+
+```json
+{
+  "sourceAccountId": 1,
+  "destinationAccountNumber": "ACC-DEST-001",
+  "amount": 250.00
+}
+```
+
+A valid source account returns `200 OK` and a response with status `ACCEPTED`. The service queries `GET http://account-service:8080/api/accounts/{sourceAccountId}` from inside the Docker network. An unknown source returns `404 Not Found`; invalid input returns `400 Bad Request`; a network failure returns `502 Bad Gateway`.
+
+This homework implements the inter-service source-account verification and transfer-request acceptance flow. It does not debit or credit account balances.
+
+## Port override for local conflicts
+
+By default the host API is `localhost:8081`, as required. If another local project already uses that port, override only the host side while keeping the container port 8081:
+
+```bash
+TRANSACTION_HOST_PORT=28081 docker compose up -d --build
+```
+
+Then use `http://localhost:28081/api/transfers` for local testing.
+
+## Evidence
+
+- `evidence/bai-4-interservice-logs.txt` contains the successful request logs from both services, including the DNS URL and account-service response.
+- `evidence/bai-4-verification.txt` records the successful and not-found API checks.
+- The inter-service call is implemented in `transaction-service/src/main/java/com/banking/transaction/TransactionController.java`.
+
+Stop containers without deleting the persistent data:
 
 ```bash
 docker compose down
-docker compose up -d
-docker compose ps
 ```
-
-Gọi lại endpoint GET với ID đã tạo, ví dụ:
-
-```http
-GET http://localhost:8080/api/accounts/1
-```
-
-Container database sẽ dùng lại volume `pg-data`, vì vậy bản ghi vẫn tồn tại. `docker compose down` không xóa named volume; không thêm `-v` nếu muốn giữ dữ liệu.
-
-## Bằng chứng
-
-- `evidence/bai-3-compose-down-up.png`: kết quả `docker compose down`, `up -d` và trạng thái dịch vụ; PostgreSQL không có ánh xạ cổng host.
-- `evidence/bai-3-postman-persistence.png`: Postman trả `200 OK` với tài khoản sau khi khởi động lại dịch vụ.
-- Các ảnh và log kiểm tra trước đó của bài Account Service cũng được giữ trong `evidence/`.

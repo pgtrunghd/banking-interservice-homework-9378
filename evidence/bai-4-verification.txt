@@ -1,0 +1,7 @@
+Docker Compose: all three services started; core-db healthy.
+Transaction API (local host override 28081 -> container 8081):
+POST /api/transfers with sourceAccountId=1 returned HTTP 200 ACCEPTED.
+transaction-service called http://account-service:8080/api/accounts/1 over banking-network.
+account-service returned account ACC-CODEX-001.
+POST /api/transfers with sourceAccountId=999999 returned HTTP 404 Not Found.
+Compose publishes account-service on host port 8080 and transaction-service on host port 28081 for this machine; default Compose mapping is host port 8081.

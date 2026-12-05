@@ -1,0 +1,70 @@
+account-service-1  | 
+account-service-1  |   .   ____          _            __ _ _
+account-service-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+account-service-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+account-service-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+account-service-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+account-service-1  |  =========|_|==============|___/=/_/_/_/
+account-service-1  | 
+account-service-1  |  :: Spring Boot ::               (v3.5.14)
+account-service-1  | 
+account-service-1  | 2026-12-05T15:50:37.288Z  INFO 1 --- [           main] com.banking.BankingApplication           : Starting BankingApplication v0.0.1-SNAPSHOT using Java 17.0.21.1 with PID 1 (/app/app.jar started by root in /app)
+account-service-1  | 2026-12-05T15:50:37.290Z  INFO 1 --- [           main] com.banking.BankingApplication           : No active profile set, falling back to 1 default profile: "default"
+account-service-1  | 2026-12-05T15:50:37.621Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+account-service-1  | 2026-12-05T15:50:37.653Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 25 ms. Found 1 JPA repository interface.
+account-service-1  | 2026-12-05T15:50:37.895Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+account-service-1  | 2026-12-05T15:50:37.900Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+account-service-1  | 2026-12-05T15:50:37.900Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.54]
+account-service-1  | 2026-12-05T15:50:37.910Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+account-service-1  | 2026-12-05T15:50:37.910Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 591 ms
+account-service-1  | 2026-12-05T15:50:37.994Z  INFO 1 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+account-service-1  | 2026-12-05T15:50:38.025Z  INFO 1 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.49.Final
+account-service-1  | 2026-12-05T15:50:38.056Z  INFO 1 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+account-service-1  | 2026-12-05T15:50:38.227Z  INFO 1 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+account-service-1  | 2026-12-05T15:50:38.253Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+account-service-1  | 2026-12-05T15:50:38.367Z  INFO 1 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1ac0cdb0
+account-service-1  | 2026-12-05T15:50:38.368Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+account-service-1  | 2026-12-05T15:50:38.424Z  INFO 1 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+account-service-1  | 	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+account-service-1  | 	Database driver: undefined/unknown
+account-service-1  | 	Database version: 15.20
+account-service-1      | 	Autocommit mode: undefined/unknown
+account-service-1      | 	Isolation level: undefined/unknown
+account-service-1      | 	Minimum pool size: undefined/unknown
+account-service-1      | 	Maximum pool size: undefined/unknown
+account-service-1      | 2026-12-05T15:50:38.830Z  INFO 1 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+account-service-1      | 2026-12-05T15:50:38.879Z  INFO 1 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+account-service-1      | 2026-12-05T15:50:39.009Z  WARN 1 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+account-service-1      | 2026-12-05T15:50:39.185Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+account-service-1      | 2026-12-05T15:50:39.191Z  INFO 1 --- [           main] com.banking.BankingApplication           : Started BankingApplication in 2.146 seconds (process running for 2.5)
+account-service-1      | 2026-12-05T15:50:39.195Z  INFO 1 --- [           main] com.banking.BankingApplication           : Connected to database: banking_db
+account-service-1      | 2026-12-05T15:51:11.915Z  INFO 1 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+account-service-1      | 2026-12-05T15:51:11.916Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+account-service-1      | 2026-12-05T15:51:11.919Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+transaction-service-1  | 
+transaction-service-1  |   .   ____          _            __ _ _
+transaction-service-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+transaction-service-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+transaction-service-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+transaction-service-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+transaction-service-1  |  =========|_|==============|___/=/_/_/_/
+transaction-service-1  | 
+transaction-service-1  |  :: Spring Boot ::               (v3.5.14)
+transaction-service-1  | 
+transaction-service-1  | 2026-12-05T15:51:05.511Z  INFO 1 --- [           main] c.b.transaction.TransactionApplication   : Starting TransactionApplication v0.0.1-SNAPSHOT using Java 17.0.21.1 with PID 1 (/app/app.jar started by root in /app)
+transaction-service-1  | 2026-12-05T15:51:05.513Z  INFO 1 --- [           main] c.b.transaction.TransactionApplication   : No active profile set, falling back to 1 default profile: "default"
+transaction-service-1  | 2026-12-05T15:51:06.035Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8081 (http)
+transaction-service-1  | 2026-12-05T15:51:06.043Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+transaction-service-1  | 2026-12-05T15:51:06.043Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.54]
+transaction-service-1  | 2026-12-05T15:51:06.062Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+transaction-service-1  | 2026-12-05T15:51:06.063Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 505 ms
+transaction-service-1  | 2026-12-05T15:51:06.517Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8081 (http) with context path '/'
+transaction-service-1  | 2026-12-05T15:51:06.525Z  INFO 1 --- [           main] c.b.transaction.TransactionApplication   : Started TransactionApplication in 1.24 seconds (process running for 1.496)
+transaction-service-1  | 2026-12-05T15:51:11.793Z  INFO 1 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+transaction-service-1  | 2026-12-05T15:51:11.794Z  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+transaction-service-1  | 2026-12-05T15:51:11.794Z  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+transaction-service-1  | 2026-12-05T15:51:11.838Z  INFO 1 --- [nio-8081-exec-1] c.b.transaction.TransactionController    : Checking source account 1 through account-service at http://account-service:8080/api/accounts/1
+transaction-service-1  | 2026-12-05T15:51:12.099Z  INFO 1 --- [nio-8081-exec-1] c.b.transaction.TransactionController    : account-service confirmed source account 1 (ACC-CODEX-001)
+transaction-service-1  | 2026-12-05T15:51:12.099Z  INFO 1 --- [nio-8081-exec-1] c.b.transaction.TransactionController    : Transfer request accepted: source=ACC-CODEX-001, destination=ACC-DEST-001, amount=250.00
+transaction-service-1  | 2026-12-05T15:51:12.132Z  INFO 1 --- [nio-8081-exec-3] c.b.transaction.TransactionController    : Checking source account 999999 through account-service at http://account-service:8080/api/accounts/999999
+transaction-service-1  | 2026-12-05T15:51:12.151Z  WARN 1 --- [nio-8081-exec-3] c.b.transaction.TransactionController    : Source account 999999 was not found by account-service
