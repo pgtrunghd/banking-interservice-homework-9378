@@ -19,6 +19,8 @@ services:
     build: .
     environment:
       SERVER_PORT: "8080"
+      BANKING_SERVICE_ACCOUNT_ENABLED: "true"
+      BANKING_SERVICE_TRANSACTION_ENABLED: "false"
       SPRING_DATASOURCE_URL: jdbc:postgresql://core-db:5432/banking_db
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: banking_demo_password
@@ -31,9 +33,12 @@ services:
         condition: service_healthy
 
   transaction-service:
-    build: ./transaction-service
+    build: .
     environment:
       SERVER_PORT: "8081"
+      BANKING_SERVICE_ACCOUNT_ENABLED: "false"
+      BANKING_SERVICE_TRANSACTION_ENABLED: "true"
+      SPRING_AUTOCONFIGURE_EXCLUDE: org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration,org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration,org.springframework.boot.autoconfigure.data.jpa.JpaRepositoriesAutoConfiguration
       ACCOUNT_SERVICE_URL: http://account-service:8080
     ports:
       - "${TRANSACTION_HOST_PORT:-8081}:8081"

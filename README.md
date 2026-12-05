@@ -1,12 +1,12 @@
 # Banking Inter-service Communication — Bài tập 4
 
-This repository adds a Spring Boot `transaction-service` that calls `account-service` over Docker's internal DNS. The transfer endpoint verifies that the source account exists before accepting the request.
+This repository contains both service implementations in one Spring Boot project. Docker Compose runs two containers from the same image: `account-service` enables the account API and database support, while `transaction-service` enables the transfer API and calls `account-service` over Docker internal DNS. The transfer endpoint verifies that the source account exists before accepting the request.
 
 ## Architecture
 
 - `core-db`: PostgreSQL database on the internal `banking-network` network.
 - `account-service`: REST API on port 8080.
-- `transaction-service`: REST API on port 8081; calls `http://account-service:8080` using `RestTemplate`.
+- `transaction-service`: a second container from the same project image, REST API on port 8081; calls `http://account-service:8080` using `RestTemplate`.
 - `pg-data`: named volume reused from Bài 3.
 
 The Compose network and data volume are external so this assignment can share the same network and persistent database as the previous homework. When setting up from a clean machine, create them first:
@@ -18,7 +18,7 @@ docker compose up -d --build
 docker compose ps
 ```
 
-The account-service builds from the root project and transaction-service builds from `transaction-service/`; both Dockerfiles use Java 17 multi-stage builds.
+Both Compose services build from the root project and use the same Java 17 multi-stage Dockerfile. Conditional Spring configuration enables only the API needed in each container.
 
 ## Transfer request
 
@@ -55,7 +55,7 @@ Then use `http://localhost:28081/api/transfers` for local testing.
 
 - `evidence/bai-4-interservice-logs.txt` contains the successful request logs from both services, including the DNS URL and account-service response.
 - `evidence/bai-4-verification.txt` records the successful and not-found API checks.
-- The inter-service call is implemented in `transaction-service/src/main/java/com/banking/transaction/TransactionController.java`.
+- The inter-service call is implemented in `src/main/java/com/banking/TransactionController.java`.
 
 Stop containers without deleting the persistent data:
 
