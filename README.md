@@ -1,56 +1,43 @@
-# Banking Account Service — Bài tập 2
+# Banking Account Service — Bài tập 3
 
-Spring Boot 3.5.14 / Java 17 account-service dùng PostgreSQL `banking_db` qua Docker Compose.
+Triển khai mạng Docker nội bộ và lưu dữ liệu PostgreSQL qua các lần khởi động lại bằng Docker Compose.
+
+## Yêu cầu
+
+- Docker Desktop
+- JDK 17 nếu cần build ứng dụng trực tiếp
 
 ## Chạy ứng dụng
 
-Yêu cầu Docker Desktop, JDK 17 và cổng 5432, 8080 còn trống.
-
 ```bash
-export JAVA_HOME=$(/usr/libexec/java_home -v 17)
-./gradlew bootJar
 docker compose up -d --build
 docker compose ps
 ```
 
-Compose khởi chạy `core-db` và `account-service`. Hibernate `ddl-auto=update` tạo bảng `accounts` trong database. Kết nối JDBC dùng hostname `core-db` bên trong mạng Compose.
+Compose tạo mạng bridge `banking-network` và kết nối cả `core-db` với `account-service` vào mạng này. Database chỉ lắng nghe trong mạng Docker, không ánh xạ cổng PostgreSQL ra máy host. API được ánh xạ tại `http://localhost:8080`.
 
-## REST API
+Volume có tên `pg-data` được gắn vào `/var/lib/postgresql/data` để giữ dữ liệu database sau khi xóa và tạo lại container.
 
-Tạo tài khoản:
+## Kiểm tra dữ liệu bền vững
 
-```http
-POST http://localhost:8080/api/accounts
-Content-Type: application/json
+Tạo hoặc truy vấn tài khoản qua API, sau đó chạy:
+
+```bash
+docker compose down
+docker compose up -d
+docker compose ps
 ```
 
-```json
-{
-  "accountNumber": "ACC002",
-  "ownerName": "Nguyen Van A",
-  "balance": 100000
-}
-```
-
-API trả `201 Created` cùng tài khoản vừa tạo. Truy vấn theo ID trả về:
+Gọi lại endpoint GET với ID đã tạo, ví dụ:
 
 ```http
 GET http://localhost:8080/api/accounts/1
 ```
 
-Kiểm tra các bản ghi trong PostgreSQL:
+Container database sẽ dùng lại volume `pg-data`, vì vậy bản ghi vẫn tồn tại. `docker compose down` không xóa named volume; không thêm `-v` nếu muốn giữ dữ liệu.
 
-```bash
-docker compose exec core-db psql -U postgres -d banking_db \
-  -c "SELECT id, account_number, owner_name, balance FROM accounts;"
-```
+## Bằng chứng
 
-`evidence/postman-account-created.png` là ảnh Postman thực tế, hiển thị request tạo tài khoản thành công.
-
-## Dừng ứng dụng
-
-```bash
-docker compose down
-```
-
-Volume database được giữ lại để bảo toàn dữ liệu.
+- `evidence/bai-3-compose-down-up.png`: kết quả `docker compose down`, `up -d` và trạng thái dịch vụ; PostgreSQL không có ánh xạ cổng host.
+- `evidence/bai-3-postman-persistence.png`: Postman trả `200 OK` với tài khoản sau khi khởi động lại dịch vụ.
+- Các ảnh và log kiểm tra trước đó của bài Account Service cũng được giữ trong `evidence/`.
